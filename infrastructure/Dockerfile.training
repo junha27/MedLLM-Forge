@@ -1,0 +1,7 @@
+FROM python:3.11.12-slim
+WORKDIR /app
+COPY requirements.txt .
+COPY llm/training/requirements.txt training.txt
+RUN pip install --no-cache-dir -r requirements.txt && pip install --no-cache-dir -r training.txt
+COPY . .
+CMD ["celery","-A","backend.app.workers.tasks","worker","--loglevel=info","--concurrency=1"]
